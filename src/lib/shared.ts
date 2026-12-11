@@ -1,6 +1,20 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
-export const appName = 'My App';
+/**
+ * 静态导出时，非 ASCII 的路由参数会多带一层百分号编码，
+ * 查询页面前先还原一次，兼容开发模式（未编码）与静态导出（双重编码）两种形态。
+ */
+export function decodeSlugParams(slug: string[] | undefined): string[] | undefined {
+  return slug?.map((segment) => {
+    try {
+      return decodeURIComponent(segment);
+    } catch {
+      return segment;
+    }
+  });
+}
+
+export const appName = 'Journal';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 
