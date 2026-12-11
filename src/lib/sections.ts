@@ -5,6 +5,7 @@ import { docsRoute } from './shared';
 export const DOC_SECTIONS = [
   { folder: 'ffmpeg', label: 'FFmpeg 命令行' },
   { folder: 'system', label: '操作系统' },
+  { folder: 'java', label: 'Java' },
 ] as const;
 
 /** 找到分区第一篇文档的页面节点, 深度优先 */

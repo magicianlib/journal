@@ -1,0 +1,12 @@
+{
+  "title": "基础用法",
+  "pages": [
+    "ObjectMapper 配置",
+    "JSON 序列化",
+    "JSON 反序列化",
+    "字段驼峰转换",
+    "节点模型 ObjectNode 与 ArrayNode",
+    "java.time 日期格式问题",
+    "时区问题"
+  ]
+}

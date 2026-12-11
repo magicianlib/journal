@@ -1,0 +1,17 @@
+{
+  "title": "Java 笔记",
+  "pages": [
+    "命令行临时切换 JDK 版本",
+    "Java 内省机制",
+    "i18n 国际化实现",
+    "Bean Validation",
+    "Caffeine 高性能本地缓存",
+    "HTTP 客户端 OkHttp",
+    "Maven 配置",
+    "MyBatis 自定义 TypeHandler",
+    "Tomcat 源码构建",
+    "Java8 日期",
+    "Jackson 实战",
+    "线上问题"
+  ]
+}

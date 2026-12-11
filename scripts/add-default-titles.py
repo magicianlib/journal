@@ -8,9 +8,20 @@ Fumadocs 会把文件名首字母自动大写作为默认标题（ffmpeg 截取�
 已有 title 的文件不动。用法: python3 scripts/add-default-titles.py <目录>
 """
 
+import json
 import re
 import sys
 from pathlib import Path
+
+# YAML 里不能作为裸值开头的保留字符(如 @ 开头的注解类文档标题)
+YAML_RESERVED_START = '@`'
+
+
+def quote_if_reserved(title: str) -> str:
+    """标题以 YAML 保留字符开头时用双引号包裹, 保证 frontmatter 可解析。"""
+    if title and title[0] in YAML_RESERVED_START:
+        return json.dumps(title, ensure_ascii=False)
+    return title
 
 
 def main() -> None:
@@ -29,7 +40,7 @@ def main() -> None:
             if match and re.search(r'^title:', match.group(1), re.M):
                 continue
 
-        title = path.stem
+        title = quote_if_reserved(path.stem)
         new_text = f'---\ntitle: {title}\n---\n\n{text}'
         path.write_text(new_text, encoding='utf-8')
         print(f'{path}: title={title!r}')

@@ -30,6 +30,7 @@ TYPE_MAP = {
     'note': 'info',
     'warning': 'warning',
     'warn': 'warning',
+    'caution': 'warning',
     'danger': 'error',
     'success': 'success',
 }
@@ -112,7 +113,8 @@ def main() -> None:
 
     root = Path(sys.argv[1])
     total = 0
-    for path in sorted(root.rglob('*.md')):
+    paths = sorted(root.rglob('*.md')) + sorted(root.rglob('*.mdx'))
+    for path in paths:
         text = path.read_text(encoding='utf-8')
         new_text, converted = convert_text(text)
         if converted > 0:
