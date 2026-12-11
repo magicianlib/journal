@@ -1,5 +1,6 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { DOC_SECTIONS, firstPageUrl } from './source';
+import { DOC_SECTIONS } from './sections';
+import { sectionEntryUrl } from './source';
 import { appName, gitConfig } from './shared';
 
 export function baseOptions(): BaseLayoutProps {
@@ -17,7 +18,7 @@ export function homeOptions(): BaseLayoutProps {
     ...baseOptions(),
     links: DOC_SECTIONS.map((section) => ({
       text: section.label,
-      url: firstPageUrl(section.folder),
+      url: sectionEntryUrl(section.folder),
       // 分区内任意页面都高亮所属入口
       active: 'nested-url' as const,
     })),
