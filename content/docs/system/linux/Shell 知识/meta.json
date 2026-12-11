@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "Shell 脚本解释器",
+    "bash 和 sh 的区别",
+    "Linux 变量前导符 $",
+    "&& 和 ; 的区别",
+    "Shell 中的 getopts 命令",
+    "Linux 的 stdIO 以及重定向输出",
+    "多行输入 EOF",
+    "tee 命令",
+    "Shell 解析文本行",
+    "sed 命令",
+    "xargs 实战技巧",
+    "配置文件正确使用姿势",
+    "Linux 命令不能使用如何解决",
+    "zsh 配置",
+    "zsh 自定义 PROMPT 或 PS1 提示"
+  ]
+}

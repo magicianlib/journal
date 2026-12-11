@@ -1,0 +1,12 @@
+{
+  "title": "Windows",
+  "pages": [
+    "ISO 镜像文件下载及系统U盘制作",
+    "PowerShell 设置 Alias 命令",
+    "PowerShell 配置文件最佳实践",
+    "Windows 内存压缩管理",
+    "基于 Windows 制作双启动盘",
+    "查看端口占用及杀死指定进程",
+    "查看系统及套件激活状态和时效"
+  ]
+}

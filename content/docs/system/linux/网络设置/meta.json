@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "IP 命令",
+    "ifconfig 命令",
+    "Debian 系列发行版静态 IP 设置",
+    "修改默认 DNS",
+    "Linux 命令行设置代理",
+    "curl 命令",
+    "wget 命令",
+    "scp 命令",
+    "Debian 系统缺少网络驱动问题"
+  ]
+}
