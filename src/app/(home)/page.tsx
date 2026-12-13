@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { NAV_SECTIONS } from '@/lib/sections';
-import { blogSource, folderEntryUrl, sectionEntryUrl } from '@/lib/source';
+import { blogSource, folderEntryUrl, sectionEntryUrl, source } from '@/lib/source';
 
 /** 板块卡片的展示信息: 图标与一句概述; 导航没有二级目录的板块在此手工给出目录药丸 */
 const SECTION_META: Record<
@@ -104,8 +104,9 @@ export default function HomePage() {
               看看都有什么
             </a>
           </div>
+          {/* 数量构建期从内容源计算, 新增笔记或文章重新构建即自动更新 */}
           <p className="mt-6 text-sm text-fd-muted-foreground">
-            179 篇笔记 · 16 篇博客文章
+            {source.getPages().length} 篇笔记 · {blogSource.getPages().length} 篇博客文章
           </p>
         </div>
 
