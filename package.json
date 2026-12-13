@@ -5,6 +5,7 @@
   "packageManager": "pnpm@11.4.0",
   "scripts": {
     "build": "next build && node scripts/decode-export-paths.mjs",
+    "clear": "node scripts/clear.mjs",
     "dev": "next dev",
     "start": "serve out",
     "types:check": "next typegen && tsc --noEmit",
