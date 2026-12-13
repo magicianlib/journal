@@ -9,32 +9,72 @@ import {
   TerminalSquare,
   Wrench,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { NAV_SECTIONS } from '@/lib/sections';
+import { blogSource, folderEntryUrl, sectionEntryUrl } from '@/lib/source';
 
-/** 已上线板块的文档入口 */
-const DOCS_URL = {
-  ffmpegIndex: '/docs/ffmpeg/快速开始/安装 ffmpeg',
-  ffmpegCategories: [
-    { name: '快速开始', href: '/docs/ffmpeg/快速开始/安装 ffmpeg' },
-    { name: '流媒体介绍', href: '/docs/ffmpeg/流媒体介绍/视频文件工作的基本原理' },
-    { name: 'ffprobe 命令', href: '/docs/ffmpeg/ffprobe 命令/ffprobe 查看媒体文件头信息' },
-    { name: 'ffmpeg 进阶使用', href: '/docs/ffmpeg/ffmpeg 进阶使用/ffmpeg 的 map 参数' },
-  ],
-  systemIndex: '/docs/system/linux/VIM 文本编辑器/VIM 环境配置',
-  systems: [
-    { name: 'Linux', href: '/docs/system/linux/VIM 文本编辑器/VIM 环境配置' },
-    { name: 'Windows', href: '/docs/system/windows/ISO 镜像文件下载及系统U盘制作' },
-    { name: 'MacOS', href: '/docs/system/macos/在根目录创建文件' },
-  ],
+/** 板块卡片的展示信息: 图标与一句概述; 导航没有二级目录的板块在此手工给出目录药丸 */
+const SECTION_META: Record<
+  string,
+  { icon: LucideIcon; desc: string; pills?: { name: string; folder: string }[] }
+> = {
+  ffmpeg: {
+    icon: TerminalSquare,
+    desc: '流媒体领域瑞士军刀的实战笔记：容器、编解码器与常用命令的原理和用法。',
+    pills: [
+      { name: '快速开始', folder: 'ffmpeg/快速开始' },
+      { name: '流媒体介绍', folder: 'ffmpeg/流媒体介绍' },
+      { name: 'ffprobe 命令', folder: 'ffmpeg/ffprobe 命令' },
+      { name: 'ffmpeg 进阶使用', folder: 'ffmpeg/ffmpeg 进阶使用' },
+    ],
+  },
+  java: {
+    icon: Coffee,
+    desc: '从语言核心、Spring 源码到 Kafka 集群与连接器，Java 生态全链路的读书笔记。',
+  },
+  system: {
+    icon: Monitor,
+    desc: 'Linux 为主、Windows 与 Macos 为辅：Shell、文件系统、用户权限与网络配置的实战笔记。',
+  },
+  lang: {
+    icon: Languages,
+    desc: 'Python 与 Rust：多版本管理、虚拟环境，以及所有权、闭包等语言机制的理解笔记。',
+  },
+  database: {
+    icon: Database,
+    desc: '锁与事务、语法与表结构，外加 PostgreSQL 的实践排障，数据库的基础功课。',
+    pills: [
+      { name: '基础', folder: 'database/basics' },
+      { name: 'PostgreSQL', folder: 'database/PostgreSQL' },
+    ],
+  },
+  tools: {
+    icon: Wrench,
+    desc: 'Git 的日常操作与自救，HTTP 报文格式的边界，以及 Excel 的效率小技。',
+  },
 };
 
-/** 待迁移板块，沿用旧站导航的分组 */
-const upcoming = [
-  { icon: Coffee, name: 'Java 生态', sub: 'Java · Spring · Kafka' },
-  { icon: Database, name: '数据库', sub: 'Database' },
-  { icon: Languages, name: '编程语言', sub: 'Python · Rust' },
-  { icon: Wrench, name: '工具', sub: 'Git · Protocol · Excel' },
-  { icon: PenLine, name: '博客', sub: '历年文章' },
-];
+/** 板块卡片: 导航配置驱动, 二级药丸默认取导航的二级目录清单 */
+const sectionCards = NAV_SECTIONS.map((section) => {
+  const meta = SECTION_META[section.folder];
+  return {
+    key: section.folder,
+    name: section.label,
+    icon: meta.icon,
+    desc: meta.desc,
+    url: sectionEntryUrl(section.folder),
+    pills:
+      meta.pills ??
+      section.children?.map((child) => ({ name: child.label, folder: child.folder })),
+  };
+});
+
+/** 首页展示的最新文章数 */
+const LATEST_POSTS = 4;
+const latestPosts = blogSource
+  .getPages()
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, LATEST_POSTS);
 
 export default function HomePage() {
   return (
@@ -46,12 +86,12 @@ export default function HomePage() {
             把踩过的坑，记成查得到的笔记
           </h1>
           <p className="mt-5 max-w-md text-lg text-fd-foreground/80">
-            Journal，一本个人技术手记。FFmpeg 音视频处理与操作系统笔记已经就位，Java
-            生态、数据库等板块将陆续从旧站迁入。
+            Journal，一本个人技术手记：FFmpeg、操作系统、Java
+            生态、数据库、编程语言与工具，六个板块的实战笔记。
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
-              href={DOCS_URL.ffmpegIndex}
+              href={sectionCards[0].url}
               className="inline-flex items-center gap-2 rounded-lg bg-fd-primary px-5 py-2.5 font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
             >
               <TerminalSquare className="size-4" />
@@ -65,7 +105,7 @@ export default function HomePage() {
             </a>
           </div>
           <p className="mt-6 text-sm text-fd-muted-foreground">
-            94 篇笔记，两大板块：FFmpeg 命令行与操作系统
+            179 篇笔记 · 16 篇博客文章
           </p>
         </div>
 
@@ -101,88 +141,84 @@ export default function HomePage() {
         </figure>
       </section>
 
-      {/* 板块入口：上线的做成完整入口，未迁的用虚线占位 */}
-      <section id="sections" className="mx-auto w-full max-w-5xl px-6 pb-24">
-        <h2 className="text-xl font-semibold">现在就能读</h2>
+      {/* 板块入口：六个文档板块各一张卡，二级目录药丸直达 */}
+      <section id="sections" className="mx-auto w-full max-w-5xl px-6 pb-20">
+        <h2 className="text-xl font-semibold">笔记板块</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-fd-border bg-fd-card p-8">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <h3 className="flex items-center gap-2 text-lg font-semibold">
-                  <TerminalSquare className="size-5 text-fd-primary" />
-                  FFmpeg 命令行
-                </h3>
-                <p className="mt-1.5 max-w-lg text-sm text-fd-muted-foreground">
-                  流媒体领域瑞士军刀的实战笔记：容器、编解码器与常用命令的原理和用法。
-                </p>
-              </div>
-              <Link
-                href={DOCS_URL.ffmpegIndex}
-                className="group -m-2 inline-flex items-center gap-1.5 rounded-lg p-2 text-sm font-medium text-fd-primary"
-              >
-                进入
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </div>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {DOCS_URL.ffmpegCategories.map((category) => (
-                <Link
-                  key={category.name}
-                  href={category.href}
-                  className="rounded-full border border-fd-border px-3.5 py-1.5 text-sm text-fd-muted-foreground transition-colors hover:border-fd-primary hover:text-fd-primary"
-                >
-                  {category.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-fd-border bg-fd-card p-8">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <h3 className="flex items-center gap-2 text-lg font-semibold">
-                  <Monitor className="size-5 text-fd-primary" />
-                  操作系统
-                </h3>
-                <p className="mt-1.5 max-w-lg text-sm text-fd-muted-foreground">
-                  Linux 为主、Windows 与 MacOS 为辅：Shell、文件系统、用户权限与网络配置的实战笔记。
-                </p>
-              </div>
-              <Link
-                href={DOCS_URL.systemIndex}
-                className="group -m-2 inline-flex items-center gap-1.5 rounded-lg p-2 text-sm font-medium text-fd-primary"
-              >
-                进入
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </div>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {DOCS_URL.systems.map((system) => (
-                <Link
-                  key={system.name}
-                  href={system.href}
-                  className="rounded-full border border-fd-border px-3.5 py-1.5 text-sm text-fd-muted-foreground transition-colors hover:border-fd-primary hover:text-fd-primary"
-                >
-                  {system.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <h2 className="mt-14 text-xl font-semibold text-fd-muted-foreground">即将迁入</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {upcoming.map((item) => (
+          {sectionCards.map((card) => (
             <div
-              key={item.name}
-              className="flex items-center gap-3 rounded-xl border border-dashed border-fd-border p-4"
+              key={card.key}
+              className="rounded-2xl border border-fd-border bg-fd-card p-6 transition-colors hover:border-fd-primary"
             >
-              <item.icon className="size-5 shrink-0 text-fd-muted-foreground" />
-              <div>
-                <p className="font-medium">{item.name}</p>
-                <p className="text-sm text-fd-muted-foreground">{item.sub}</p>
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <h3 className="flex items-center gap-2 text-lg font-semibold">
+                    <card.icon className="size-5 text-fd-primary" />
+                    {card.name}
+                  </h3>
+                  <p className="mt-1.5 max-w-lg text-sm text-fd-muted-foreground">{card.desc}</p>
+                </div>
+                <Link
+                  href={card.url}
+                  className="group -m-2 inline-flex items-center gap-1.5 rounded-lg p-2 text-sm font-medium text-fd-primary"
+                >
+                  进入
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {card.pills?.map((pill) => (
+                  <Link
+                    key={pill.name}
+                    href={folderEntryUrl(pill.folder)}
+                    className="rounded-full border border-fd-border px-3 py-1 text-xs text-fd-muted-foreground transition-colors hover:border-fd-primary hover:text-fd-primary"
+                  >
+                    {pill.name}
+                  </Link>
+                ))}
               </div>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 最新文章：博客最近的几篇，行式列表与上方卡片区分 */}
+      <section className="mx-auto w-full max-w-5xl px-6 pb-24">
+        <div className="flex items-baseline justify-between">
+          <h2 className="flex items-center gap-2 text-xl font-semibold">
+            <PenLine className="size-5 text-fd-primary" />
+            最新文章
+          </h2>
+          <Link
+            href="/blog"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-fd-primary"
+          >
+            全部文章
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+        <div className="mt-4 divide-y divide-fd-border rounded-2xl border border-fd-border">
+          {latestPosts.map((post) => (
+            <Link
+              key={post.url}
+              href={post.url}
+              className="group flex items-center justify-between gap-4 px-6 py-4 transition-colors first:rounded-t-2xl last:rounded-b-2xl hover:bg-fd-accent"
+            >
+              <span className="flex min-w-0 items-baseline gap-4">
+                <time
+                  className="shrink-0 font-mono text-sm text-fd-muted-foreground"
+                  dateTime={post.data.date}
+                >
+                  {post.data.date.slice(0, 10)}
+                </time>
+                <span className="truncate font-medium transition-colors group-hover:text-fd-primary">
+                  {post.data.title}
+                </span>
+              </span>
+              <ArrowRight
+                className="size-4 shrink-0 text-fd-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-fd-primary"
+              />
+            </Link>
           ))}
         </div>
       </section>
