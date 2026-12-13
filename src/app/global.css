@@ -45,3 +45,70 @@ html > body[data-scroll-locked] {
     animation: none;
   }
 }
+
+/* 文档正文里的原生 details/summary(命令参数解释、补充说明):
+   原生 HTML 不经组件映射, 样式只能落在这里。折叠交互仍由浏览器原生提供。 */
+.prose details {
+  margin: 1rem 0;
+  overflow: hidden;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.75rem;
+  background-color: var(--color-fd-card);
+}
+
+.prose summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  transition: background-color 0.15s ease;
+}
+
+.prose summary:hover {
+  background-color: var(--color-fd-accent);
+}
+
+/* 展开时标题行升级为卡片头: 淡底色 + 底部发丝线 + 向正文投一层软阴影, 与内容分层 */
+.prose details[open] > summary {
+  background-color: var(--color-fd-accent);
+  box-shadow:
+    inset 0 -1px 0 var(--color-fd-border),
+    0 2px 6px -3px rgb(0 0 0 / 0.12);
+}
+
+/* 自绘下箭头替代原生三角, 展开时旋转 */
+.prose summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose summary::before {
+  content: '';
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background-color: var(--color-fd-muted-foreground);
+  transition: transform 0.2s ease;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.prose details[open] > summary::before {
+  transform: rotate(180deg);
+}
+
+/* 内容区与标题行对齐留白 */
+.prose details > *:not(summary) {
+  margin-inline: 1rem;
+}
+
+.prose details > summary + * {
+  margin-top: 0;
+}
+
+.prose details > *:last-child {
+  margin-bottom: 1rem;
+}
