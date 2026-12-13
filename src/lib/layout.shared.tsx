@@ -1,6 +1,6 @@
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { DOC_SECTIONS } from './sections';
-import { sectionEntryUrl } from './source';
+import type { BaseLayoutProps, LinkItemType } from 'fumadocs-ui/layouts/shared';
+import { NAV_SECTIONS, type NavSection } from './sections';
+import { folderEntryUrl, sectionEntryUrl } from './source';
 import { appName, gitConfig } from './shared';
 
 export function baseOptions(): BaseLayoutProps {
@@ -16,11 +16,30 @@ export function baseOptions(): BaseLayoutProps {
 export function homeOptions(): BaseLayoutProps {
   return {
     ...baseOptions(),
-    links: DOC_SECTIONS.map((section) => ({
+    links: NAV_SECTIONS.map(toNavLink),
+  };
+}
+
+/** 分区导航项: 有二级目录的分区渲染为下拉菜单, 点分区名进入分区内首篇文档 */
+function toNavLink(section: NavSection): LinkItemType {
+  const url = sectionEntryUrl(section.folder);
+  if (!section.children?.length) {
+    return {
       text: section.label,
-      url: sectionEntryUrl(section.folder),
+      url,
       // 分区内任意页面都高亮所属入口
-      active: 'nested-url' as const,
+      active: 'nested-url',
+    };
+  }
+
+  return {
+    type: 'menu',
+    text: section.label,
+    url,
+    items: section.children.map((child) => ({
+      text: child.label,
+      url: folderEntryUrl(child.folder),
+      active: 'nested-url',
     })),
   };
 }

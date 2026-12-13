@@ -1,5 +1,5 @@
 import { llms, loader } from 'fumadocs-core/source';
-import { firstPageUrl } from './sections';
+import { firstPageOfFolder, firstPageUrl } from './sections';
 import { docsRoute } from './shared';
 import { defineDocs } from 'fumadocs-mdx/macro';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
@@ -32,4 +32,9 @@ ${await page.data.getText('processed')}`,
 /** 分区入口地址(编码形态), 首页顶栏使用 */
 export function sectionEntryUrl(section: string): string {
   return firstPageUrl(source.pageTree, section);
+}
+
+/** 二级目录入口地址(编码形态), 首页顶栏下拉使用 */
+export function folderEntryUrl(folder: string): string {
+  return firstPageOfFolder(source.pageTree, folder);
 }
