@@ -1,0 +1,36 @@
+---
+title: 设置用户身份相关信息
+---
+
+## 全局设置
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "your_email@example.com"
+
+# 查看全局配置
+git config --global --list
+```
+
+## 项目级别
+
+编辑项目下 .git/config 配置文件：
+
+```bash
+$ vim .git/config
+```
+
+设置用户信息：
+
+```bash
+[user]
+	name="Your Name"
+	email="your_email@example.com"
+```
+
+也可以在项目级别通过执行如下命令实现等效配置：
+
+```bash
+git config user.name "Your Name"
+git config user.email "your_email@example.com"
+```
