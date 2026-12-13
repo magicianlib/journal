@@ -25,7 +25,7 @@ title: PostgreSQL 连接器
   - 账号密码 admin/admin123
   - 库名 order_db
 
-Kafka 与 Connect 的部署细节见 [Docker Compose 部署](/docs/kafka%5CDocker%20Compose%20%E9%83%A8%E7%BD%B2)。
+Kafka 与 Connect 的部署细节见 [Docker Compose 部署](/docs/java/kafka/Docker%20Compose%20%E9%83%A8%E7%BD%B2)。
 
 </Callout>
 
@@ -345,7 +345,7 @@ $ curl -s http://localhost:8083/connectors/pg-connector/status
 |`database.dbname`|要捕获的数据库名。一个连接器只能捕一个库，多库需注册多个连接器|
 
 <details open>
-<summary>**关于数据库地址需要特别说明**</summary>
+<summary><strong>关于数据库地址需要特别说明</strong></summary>
 
 如果是纯物理机，通常不会存在网络不可达问题。但如果数据库和 kafka 都在同一 docker 内部署，极大会出现网络我无法正常解析问问题。
 
@@ -450,7 +450,7 @@ DECIMAL/NUMERIC 字段编码模式。
 连接器 RUNNING 后，做一轮完整的增删改变更，确认事件真的流到了 Kafka。以下全部为实际执行过的命令与真实输出（消息里的时间戳、LSN 每次都会不同，看结构即可）。
 
 <details open>
-<summary>不一定非要 `docker exec`</summary>
+<summary>不一定非要 <code>docker exec</code></summary>
 
 本文的 Kafka 操作统一用 `docker exec kafka ...`（容器内走 `19092` 监听），数据库操作用 `psql` 命令行，保证命令可以直接复制执行。实际操作时完全可以用更顺手的方式，效果等价：
 
@@ -685,7 +685,7 @@ topic 自动按 `<prefix>.<schema>.<表>` 区分，消费时按 schema 选 topic
 
 ## 数据 topic 不会自动创建
 
-[Docker Compose 部署](/docs/kafka%5CDocker%20Compose%20%E9%83%A8%E7%BD%B2) 关闭了 broker 自动建 topic。此时两类 topic 表现不同：
+[Docker Compose 部署](/docs/java/kafka/Docker%20Compose%20%E9%83%A8%E7%BD%B2) 关闭了 broker 自动建 topic。此时两类 topic 表现不同：
 
 - **Connect 内部 topic**（`debezium_configs`/`debezium_offsets`/`debezium_statuses`）：由 Connect 通过管理接口显式创建，不受影响。
 - **Debezium 数据 topic**（`pgcdc.order_db.public.orders` 等）：默认**不会**自动创建。broker 关闭自动建、连接器又没配 `topic.creation.*` 时，Debezium 往不存在的 topic 发数据会失败。
@@ -720,7 +720,7 @@ topic 建好后，Debezium 会在约 1 秒内把缓冲事件发出，复制槽�
 
 ## 端口与网络
 
-**Kafka 端口**：宿主机客户端（业务程序、本地 `kafka-topics.sh`）连 `localhost:9092`（EXTERNAL，已映射）；容器内执行（`docker exec kafka ...`）用 `localhost:19092`（PLAINTEXT，绑定在容器内）。原因与监听器配置见 [Docker Compose 部署](/docs/kafka%5CDocker%20Compose%20%E9%83%A8%E7%BD%B2#端口区分9092-与-19092)。
+**Kafka 端口**：宿主机客户端（业务程序、本地 `kafka-topics.sh`）连 `localhost:9092`（EXTERNAL，已映射）；容器内执行（`docker exec kafka ...`）用 `localhost:19092`（PLAINTEXT，绑定在容器内）。原因与监听器配置见 [Docker Compose 部署](/docs/java/kafka/Docker%20Compose%20%E9%83%A8%E7%BD%B2#端口区分9092-与-19092)。
 
 **源库地址**：连接器运行在 debezium 容器内，`database.hostname` 必须是容器能解析的地址。
 

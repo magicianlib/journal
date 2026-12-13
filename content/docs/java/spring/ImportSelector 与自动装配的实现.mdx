@@ -43,7 +43,7 @@ public interface DeferredImportSelector extends ImportSelector {
 ```
 
 <details open>
-<summary>**Spring 官网对该接口的解释如下**</summary>
+<summary><strong>Spring 官网对该接口的解释如下</strong></summary>
 
 A variation of ImportSelector that runs after all `@Configuration` beans have been processed. This type of selector can be particularly useful when the selected imports are `@Conditional`  Implementations can also extend the `org.springframework.core.Ordered` interface or use the `org.springframework.core.annotation.Order` annotation to indicate a precedence against other `DeferredImportSelectors`.
 
@@ -58,7 +58,7 @@ A variation of ImportSelector that runs after all `@Configuration` beans have b
 
 <Callout type="idea">
 
-ImportSelector 一定要与 @Import 注解配合使用才能达到注册 Bean 的功能，有关 @Import 注解见 [@Import 的三种使用方式](/docs/spring%5C%40Import%20%E7%9A%84%E4%B8%89%E7%A7%8D%E4%BD%BF%E7%94%A8%E6%96%B9%E5%BC%8F)
+ImportSelector 一定要与 @Import 注解配合使用才能达到注册 Bean 的功能，有关 @Import 注解见 [@Import 的三种使用方式](/docs/java/spring/%40Import%20%E7%9A%84%E4%B8%89%E7%A7%8D%E4%BD%BF%E7%94%A8%E6%96%B9%E5%BC%8F)
 
 </Callout>
 
@@ -88,7 +88,7 @@ ImportSelector 一定要与 @Import 注解配合使用才能达到注册 Bean �
 ```
 
 <details open>
-<summary>**为什么使用 `<dependencyManagement />`？**</summary>
+<summary><strong>为什么使用 <code>&lt;dependencyManagement /&gt;</code>？</strong></summary>
 
 在该标签中引入 Spring 挂网提供的根依赖 `spring-framework-bom` 并指定版本后，后续我们在引入的 Spring 依赖就不需要指定版本了，更方便管理。
 </details>
@@ -238,7 +238,7 @@ org.springframework.cloud.client.HostInfoEnvironmentPostProcessor
 
 定义一个类： `SpringFactoryImportSelector` ，并指定泛型 `T` ，该类实现了 DeferredImportSelector 和 `BeanClassLoadAware` 接口。
 
-实现 DeferredImportSelector 接口不难理解，但是为什么要实现 `BeanClassLoadAware` 接口呢？原因是该接口在 Spring 初始化时会将 `ClassLoader` 对象返回给我们，我们需要利用该对象加载 `spring.factories` 文件的内容。有关 `Aware` 接口这里不做说明，具体见 [Aware 容器感知化技术](/docs/spring%5CAware%20%E5%AE%B9%E5%99%A8%E6%84%9F%E7%9F%A5%E5%8C%96%E6%8A%80%E6%9C%AF) 。
+实现 DeferredImportSelector 接口不难理解，但是为什么要实现 `BeanClassLoadAware` 接口呢？原因是该接口在 Spring 初始化时会将 `ClassLoader` 对象返回给我们，我们需要利用该对象加载 `spring.factories` 文件的内容。有关 `Aware` 接口这里不做说明，具体见 [Aware 容器感知化技术](/docs/java/spring/Aware%20%E5%AE%B9%E5%99%A8%E6%84%9F%E7%9F%A5%E5%8C%96%E6%8A%80%E6%9C%AF) 。
 
 `SpringFactoryImportSelector` 内容如下所示：
 

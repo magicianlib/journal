@@ -6,9 +6,9 @@ Jackson 是 Java 生态事实上的 JSON 处理库，GitHub 地址 [FasterXML/Ja
 
 Jackson 在实际工程里覆盖三种格式，都建立在同一套 `ObjectMapper` API 之上：
 
-- JSON（主力场景）：[JSON 序列化](/docs/core%5CJackson%20%E5%AE%9E%E6%88%98%5C%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95%5CJSON%20%E5%BA%8F%E5%88%97%E5%8C%96)、[JSON 反序列化](/docs/core%5CJackson%20%E5%AE%9E%E6%88%98%5C%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95%5CJSON%20%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96)
-- XML：[XML 序列化](/docs/core%5CJackson%20%E5%AE%9E%E6%88%98%5C%E5%85%B6%E4%BB%96%E6%A0%BC%E5%BC%8F%5CXML%20%E5%BA%8F%E5%88%97%E5%8C%96)
-- MessagePack 二进制：[MessagePack 二进制序列化](/docs/core%5CJackson%20%E5%AE%9E%E6%88%98%5C%E5%85%B6%E4%BB%96%E6%A0%BC%E5%BC%8F%5CMessagePack%20%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%BA%8F%E5%88%97%E5%8C%96)
+- JSON（主力场景）：[JSON 序列化](/docs/java/core/Jackson%20%E5%AE%9E%E6%88%98/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95/JSON%20%E5%BA%8F%E5%88%97%E5%8C%96)、[JSON 反序列化](/docs/java/core/Jackson%20%E5%AE%9E%E6%88%98/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95/JSON%20%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96)
+- XML：[XML 序列化](/docs/java/core/Jackson%20%E5%AE%9E%E6%88%98/%E5%85%B6%E4%BB%96%E6%A0%BC%E5%BC%8F/XML%20%E5%BA%8F%E5%88%97%E5%8C%96)
+- MessagePack 二进制：[MessagePack 二进制序列化](/docs/java/core/Jackson%20%E5%AE%9E%E6%88%98/%E5%85%B6%E4%BB%96%E6%A0%BC%E5%BC%8F/MessagePack%20%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%BA%8F%E5%88%97%E5%8C%96)
 
 ## 依赖
 
@@ -32,4 +32,4 @@ Jackson 在实际工程里覆盖三种格式，都建立在同一套 `ObjectMapp
 private static final ObjectMapper MAPPER = new ObjectMapper();
 ```
 
-更推荐用 `JsonMapper.builder()` 集中配置，把忽略未知字段、跳过 null、时区、`java.time` 处理等一次性写好，见 [ObjectMapper 配置](/docs/core%5CJackson%20%E5%AE%9E%E6%88%98%5C%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95%5CObjectMapper%20%E9%85%8D%E7%BD%AE)。配置固定后，可以直接用工具类封装常用 API，见 [JacksonUtils 工具类封装](/docs/core%5CJackson%20%E5%AE%9E%E6%88%98%5C%E9%AB%98%E7%BA%A7%E7%89%B9%E6%80%A7%5CJacksonUtils%20%E5%B7%A5%E5%85%B7%E7%B1%BB%E5%B0%81%E8%A3%85)。
+更推荐用 `JsonMapper.builder()` 集中配置，把忽略未知字段、跳过 null、时区、`java.time` 处理等一次性写好，见 [ObjectMapper 配置](/docs/java/core/Jackson%20%E5%AE%9E%E6%88%98/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95/ObjectMapper%20%E9%85%8D%E7%BD%AE)。配置固定后，可以直接用工具类封装常用 API，见 [JacksonUtils 工具类封装](/docs/java/core/Jackson%20%E5%AE%9E%E6%88%98/%E9%AB%98%E7%BA%A7%E7%89%B9%E6%80%A7/JacksonUtils%20%E5%B7%A5%E5%85%B7%E7%B1%BB%E5%B0%81%E8%A3%85)。

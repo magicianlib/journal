@@ -29,16 +29,17 @@ output.mp4
 </Callout>
 
 <details open>
-<summary>**`-i input.mp4`<br/>`-i cover.jpg`**</summary>
+<summary><strong><code>-i input.mp4 -i cover.jpg</code></strong></summary>
 
 输入文件，按照顺序，索引从 $0$ 开始。
 
 第一个输入文件是 input.mp4，该文件的索引就是 $0$。<br/>
 第二个输入文件是 cover.jpg，该文件的索引就是 $1$。
+
 </details>
 
 <details open>
-<summary>**`-map 0:v`**</summary>
+<summary><strong><code>-map 0:v</code></strong></summary>
 
 提取索引为 0 的输入文件（input.mp4）的所有视频流。一个媒体文件通常只有一个视频流，即主视频，所以无需具体指定视频流索引。
 
@@ -66,24 +67,27 @@ output.mp4
 -map 0:v:0 \
 -map 0:v:1 \
 ```
+
 </details>
 
 <details open>
-<summary>**`-map 0:a`**</summary>
+<summary><strong><code>-map 0:a</code></strong></summary>
 
 与 `-map 0:v` 表示同样的含义，只不过这个提取的是音频流。
+
 </details>
 
 <details open>
-<summary>**`-map 1:v`**</summary>
+<summary><strong><code>-map 1:v</code></strong></summary>
 
 将索引为 $1$ 的输入文件（cover.jpg）提取为视频流。
 
 视频本身就是图片序列，所以将图片提取为视频流没有任何问题。
+
 </details>
 
 <details open>
-<summary>**`-c copy`**<br/>**`-c:v:0 copy -c:a:0 copy -c:v:1 mjpeg`**</summary>
+<summary><strong><code>-c copy</code></strong><br/><strong><code>-c:v:0 copy -c:a:0 copy -c:v:1 mjpeg</code></strong></summary>
 
 该参数用于控制对提取（`map`）的流做指定编码操作，如果你不想重新编码，直接使用 `copy` 即可。
 
@@ -120,7 +124,7 @@ output.mp4
 </details>
 
 <details open>
-<summary>**`-metadata:s:v:1 title="Album Cover"`**</summary>
+<summary><strong><code>-metadata:s:v:1 title="Album Cover"</code></strong></summary>
 
 `-metadata:s` 表示操作流的元数据，后面又跟一个 `v`，含义就变成了操作视频流的元数据。
 
@@ -138,7 +142,7 @@ $s:$ 表示字幕流
 </details>
 
 <details open>
-<summary>**`-metadata:s:v:1 comment="Cover (front)"`**</summary>
+<summary><strong><code>-metadata:s:v:1 comment="Cover (front)"</code></strong></summary>
 
 继续给第二个视频流添加元数据 `comment`。
 
@@ -146,9 +150,10 @@ $s:$ 表示字幕流
 </details>
 
 <details open>
-<summary>**`-disposition:v:1 attached_pic`**</summary>
+<summary><strong><code>-disposition:v:1 attached_pic</code></strong></summary>
 
 将第二个视频流标记为封面（封面图片），<u>这个必须要设置</u>。因为很多主流的播放器都是以 attached_pic 来判断是否设置了封面。
+
 </details>
 
 <Callout type="idea" title="一个给 flac 添加封面的示例">
@@ -172,7 +177,7 @@ output.flac
 </Callout>
 
 <details open>
-<summary>**-disposition 参数说明**</summary>
+<summary><strong>-disposition 参数说明</strong></summary>
 
 在 FFmpeg 中，所有输入文件都可以被视为一个流。对于图片输入，会被视为视频流，尽管它实际上是静态帧。
 
@@ -193,4 +198,5 @@ ffmpeg \
 有两个视频流，第一个视频流是 input.mp4，索引是 $0$。第二个视频流是 cover.jpg，索引是 $1$。
 
 而 `-disposition:v` 参数可以用来设置流的属性，这里指定第二个视频做作为附加封面（attached_pic）使用。
+
 </details>

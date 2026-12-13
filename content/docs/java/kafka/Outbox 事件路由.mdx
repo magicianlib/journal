@@ -88,7 +88,7 @@ CREATE TABLE public.outbox (
 
 ## 第二步：准备账号与 publication
 
-账号、数据库前置条件与 [PostgreSQL 连接器](/docs/kafka%5CPostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8) 完全一致，直接沿用。唯一要注意的还是那个 PG15+ 的坑：**最小权限账号无权建 publication，必须用超管预建，且名字要与连接器配置里的 `publication.name` 完全一致**：
+账号、数据库前置条件与 [PostgreSQL 连接器](/docs/java/kafka/PostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8) 完全一致，直接沿用。唯一要注意的还是那个 PG15+ 的坑：**最小权限账号无权建 publication，必须用超管预建，且名字要与连接器配置里的 `publication.name` 完全一致**：
 
 ```sql
 -- 用超管账号（本环境为 admin）在目标库执行
@@ -189,7 +189,7 @@ $ curl -s http://localhost:8083/connectors/pg-outbox-connector.order_db.public/s
 
 `connector.state` 和 `tasks[].state` 都是 `RUNNING` 才算成功，FAILED 时 `tasks[].trace` 里是报错堆栈，对照文末 [踩坑总结](#踩坑总结与最佳实践)。
 
-数据库连接、`plugin.name`、`slot.name`、`publication.name`、`decimal.handling.mode`、`topic.creation.*` 这些通用配置与 [PostgreSQL 连接器](/docs/kafka%5CPostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8) 相同，下面只讲 EventRouter 特有的部分。
+数据库连接、`plugin.name`、`slot.name`、`publication.name`、`decimal.handling.mode`、`topic.creation.*` 这些通用配置与 [PostgreSQL 连接器](/docs/java/kafka/PostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8) 相同，下面只讲 EventRouter 特有的部分。
 
 ### config.topic.prefix
 
@@ -472,4 +472,4 @@ id:01a10090-2bef-7d43-b64d-532bf1b81723,eventType:PaymentSucceeded	pay-889900	{"
 
 - [Debezium: Outbox Event Router](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html)：路由器全部配置项、默认值与 jsonb 展开行为说明。
 - [Transactional Outbox 模式](https://microservices.io/patterns/data/transactional-outbox.html)：模式的动机与一般化描述。
-- [PostgreSQL 连接器](/docs/kafka%5CPostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8)：本文的前置篇，账号、publication、通用配置项的细节都在其中。
+- [PostgreSQL 连接器](/docs/java/kafka/PostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8)：本文的前置篇，账号、publication、通用配置项的细节都在其中。

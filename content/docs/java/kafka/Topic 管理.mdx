@@ -40,7 +40,7 @@ kafka-topics.sh \
 
 当生产者将消息投递到 topic 时，消息会被写入其中一个分区。至于写入哪个分区，则是根据消息 key 的 hash 值进行取模计算。也就是说当 key 设计得越合理，消息在分区中越呈现平均分布，消息越平均分布那并发能力就越强。
 
-当然，分区数虽然能增加并发能力，但也不是越多越好。具体可以参考：[分区数（partitions）不要乱加，提前规划](/docs/kafka%5CTopic%20%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5)。
+当然，分区数虽然能增加并发能力，但也不是越多越好。具体可以参考：[分区数（partitions）不要乱加，提前规划](/docs/java/kafka/Topic%20%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5)。
 
 ### --replication-factor \<num>
 

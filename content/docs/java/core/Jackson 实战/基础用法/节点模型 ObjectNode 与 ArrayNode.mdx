@@ -16,7 +16,7 @@ ObjectNode objectNode = objectMapper.createObjectNode();
 ArrayNode arrayNode = objectMapper.createArrayNode();
 ```
 
-如果用的是带配置的全局单例（见 [ObjectMapper 配置](/docs/core%5CJackson%20%E5%AE%9E%E6%88%98%5C%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95%5CObjectMapper%20%E9%85%8D%E7%BD%AE)），更稳妥的写法是直接复用它的节点工厂，保证节点与 mapper 的配置一致：
+如果用的是带配置的全局单例（见 [ObjectMapper 配置](/docs/java/core/Jackson%20%E5%AE%9E%E6%88%98/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95/ObjectMapper%20%E9%85%8D%E7%BD%AE)），更稳妥的写法是直接复用它的节点工厂，保证节点与 mapper 的配置一致：
 
 ```java
 ObjectNode objectNode = new ObjectNode(objectMapper.getNodeFactory());

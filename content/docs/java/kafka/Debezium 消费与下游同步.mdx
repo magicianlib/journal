@@ -8,7 +8,7 @@ title: Debezium 消费与下游同步
 2. 消费端乱序
 3. 外部系统写入失败
 
-接下来将围绕顺序、降频、容错三件事做说明，给出可落地的实现与避坑点。阅读前假设你已按 [PostgreSQL 连接器](/docs/kafka%5CPostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8) 跑通了变更投递，拿到了形如 `pgdb.public.products` 的数据 topic。
+接下来将围绕顺序、降频、容错三件事做说明，给出可落地的实现与避坑点。阅读前假设你已按 [PostgreSQL 连接器](/docs/java/kafka/PostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8) 跑通了变更投递，拿到了形如 `pgdb.public.products` 的数据 topic。
 
 ## 顺序与幂等：两个前提
 
@@ -22,7 +22,7 @@ Debezium 默认用主键做消息 key，Kafka 按 key 哈希分区，同一主�
 - 跨分区、跨实例时钟不同步，时间戳不可比。
 - 位移是分区内唯一、单调、确定的权威顺序。
 
-`source.lsn`（PostgreSQL 的 WAL 日志序列号）单调递增，可用于离线对账，但在线消费仍以位移为准。顺序的完整机制（同 key 同分区、无主键表的坑、`message.key.columns`）见 [PostgreSQL 连接器](/docs/kafka%5CPostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#消费端顺序保证与下游同步)。
+`source.lsn`（PostgreSQL 的 WAL 日志序列号）单调递增，可用于离线对账，但在线消费仍以位移为准。顺序的完整机制（同 key 同分区、无主键表的坑、`message.key.columns`）见 [PostgreSQL 连接器](/docs/java/kafka/PostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#消费端顺序保证与下游同步)。
 
 ### 下游写入必须幂等
 

@@ -105,7 +105,7 @@ Partition 分布在集群的不同 Broker 上，这就是 Kafka 横向扩展吞�
 | 增加 replication-factor | 提升数据可靠性，但占用更多磁盘、增加同步开销 |
 | Broker 宕机 | 其上的 Leader 分区会被重新选举，由其它 Broker 上的 Follower 顶上 |
 
-更细的取舍（分区数怎么定、副本数怎么选）可以参考：[Topic 最佳实践](/docs/kafka%5CTopic%20%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5)。
+更细的取舍（分区数怎么定、副本数怎么选）可以参考：[Topic 最佳实践](/docs/java/kafka/Topic%20%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5)。
 
 ## 数据流转全过程
 
@@ -173,7 +173,7 @@ graph LR
 * 生产环境**至少 3 个节点**。KRaft 模式下 controller 选举依赖多数派（quorum），3 个才能容忍 1 个宕机；
 * 节点数要满足：容错需求 + 副本分布（`replication-factor` ≤ Broker 数）+ 预估的吞吐/存储负载。
 
-集群搭建见：[集群部署](/docs/kafka%5C%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2)。
+集群搭建见：[集群部署](/docs/java/kafka/%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2)。
 
 ### Broker（单节点）
 
@@ -188,7 +188,7 @@ graph LR
 
 ### Partition（分区数）
 
-分区数一旦确定就**不建议频繁改**（加分区会打乱 key 路由、触发 rebalance）。提前按以下方式估算（详见 [Topic 最佳实践](/docs/kafka%5CTopic%20%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5)）：
+分区数一旦确定就**不建议频繁改**（加分区会打乱 key 路由、触发 rebalance）。提前按以下方式估算（详见 [Topic 最佳实践](/docs/java/kafka/Topic%20%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5)）：
 
 * 按 QPS：单分区约支撑 2k–10k QPS；
 * 按消费者并发：分区数 ≥ 最忙消费者组期望的并发线程数；
@@ -198,7 +198,7 @@ graph LR
 
 * 生产环境 `replication-factor=3`；
 * `min.insync.replicas=2`（配合 `acks=all`）；
-* 创建与参数详解见：[Topic 管理](/docs/kafka%5CTopic%20%E7%AE%A1%E7%90%86)。
+* 创建与参数详解见：[Topic 管理](/docs/java/kafka/Topic%20%E7%AE%A1%E7%90%86)。
 
 ## 消费者组与服务的关系
 
@@ -336,6 +336,6 @@ staging.order-svc.payment
 
 **处理**：
 
-* 复核 `retention.ms` / `retention.bytes` 是否设置过保守（详见 [Topic 管理](/docs/kafka%5CTopic%20%E7%AE%A1%E7%90%86)）；
+* 复核 `retention.ms` / `retention.bytes` 是否设置过保守（详见 [Topic 管理](/docs/java/kafka/Topic%20%E7%AE%A1%E7%90%86)）；
 * 扩容 Broker 或迁移分区；
 * 排查是否有"无谓消息"（重复事件、超大 payload），从源头减少写入。

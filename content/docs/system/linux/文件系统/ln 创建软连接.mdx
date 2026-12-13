@@ -72,7 +72,7 @@ ln: failed to create symbolic link '/usr/lib/golang/go': File exists
 解决方式有三种：
 
 <details open>
-<summary>**第一种：使用 `-i` 参数以交互模式执行**</summary>
+<summary><strong>第一种：使用 <code>-i</code> 参数以交互模式执行</strong></summary>
 
 在命令中加上 `-i` 参数，当判断软链接已经关联了某个文件时会提示你使用执行替换（replace），我们只需要输入 Y 确认替换即可：
 
@@ -83,7 +83,7 @@ ln: replace '/usr/lib/golang/go'? y
 </details>
 
 <details open>
-<summary>**第二种：使用 `-f` 参数强制替换**</summary>
+<summary><strong>第二种：使用 <code>-f</code> 参数强制替换</strong></summary>
 
 `-f` 参数可以实现强制覆盖，比较暴力，不推荐：
 
@@ -93,7 +93,7 @@ $ sudo ln -sf ~/sdk/go1.18.3 /usr/lib/golang/go
 </details>
 
 <details open>
-<summary>**第三种：先删除符号链接再重新创建**</summary>
+<summary><strong>第三种：先删除符号链接再重新创建</strong></summary>
 
 在实际使用时比较推荐这种做法，先使用 `rm` 命令删除符号链接：
 

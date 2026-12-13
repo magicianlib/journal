@@ -93,7 +93,7 @@ public enum JacksonUtils {
 }
 ```
 
-`createObjectMapper` 里的 `applyCommonBuilderConfig` / `configureJsr310` 见 [ObjectMapper 配置](/docs/core%5CJackson%20%E5%AE%9E%E6%88%98%5C%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95%5CObjectMapper%20%E9%85%8D%E7%BD%AE)。
+`createObjectMapper` 里的 `applyCommonBuilderConfig` / `configureJsr310` 见 [ObjectMapper 配置](/docs/java/core/Jackson%20%E5%AE%9E%E6%88%98/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95/ObjectMapper%20%E9%85%8D%E7%BD%AE)。
 
 ## 反序列化重载矩阵
 
@@ -128,4 +128,4 @@ List<User> users = JacksonUtils.toObj(json, List.class, User.class);
 HashMap<String, Integer> map = JacksonUtils.toMap(json, String.class, Integer.class);
 ```
 
-工具类本身只做"类型构造 + 异常包装"，所有配置集中在 `createObjectMapper`，需要换行为只改一处。XML、MessagePack 等其他格式也是同样的套路，见 [XML 序列化](/docs/core%5CJackson%20%E5%AE%9E%E6%88%98%5C%E5%85%B6%E4%BB%96%E6%A0%BC%E5%BC%8F%5CXML%20%E5%BA%8F%E5%88%97%E5%8C%96)、[MessagePack 二进制序列化](/docs/core%5CJackson%20%E5%AE%9E%E6%88%98%5C%E5%85%B6%E4%BB%96%E6%A0%BC%E5%BC%8F%5CMessagePack%20%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%BA%8F%E5%88%97%E5%8C%96)。
+工具类本身只做"类型构造 + 异常包装"，所有配置集中在 `createObjectMapper`，需要换行为只改一处。XML、MessagePack 等其他格式也是同样的套路，见 [XML 序列化](/docs/java/core/Jackson%20%E5%AE%9E%E6%88%98/%E5%85%B6%E4%BB%96%E6%A0%BC%E5%BC%8F/XML%20%E5%BA%8F%E5%88%97%E5%8C%96)、[MessagePack 二进制序列化](/docs/java/core/Jackson%20%E5%AE%9E%E6%88%98/%E5%85%B6%E4%BB%96%E6%A0%BC%E5%BC%8F/MessagePack%20%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%BA%8F%E5%88%97%E5%8C%96)。

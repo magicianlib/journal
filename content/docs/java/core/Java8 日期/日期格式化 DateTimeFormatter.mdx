@@ -4,7 +4,7 @@ title: 日期格式化 DateTimeFormatter
 
 `java.time.format.DateTimeFormatter` 是 `java.time` 日期时间类型的格式化与解析入口。它不可变、线程安全，可放心声明为 `static final` 常量复用。格式由 pattern 字符串控制，**pattern 区分大小写**，`MM` 与 `mm`、`HH` 与 `hh` 含义完全不同，这是最常见的出错点。
 
-`java.time` 各类型的基础用法见 [java.time 正确使用姿势](/docs/core%5CJava8%20%E6%97%A5%E6%9C%9F%5Cjava.time%20%E6%AD%A3%E7%A1%AE%E4%BD%BF%E7%94%A8%E5%A7%BF%E5%8A%BF)，本文聚焦格式化 pattern、时区与 UTC 处理。
+`java.time` 各类型的基础用法见 [java.time 正确使用姿势](/docs/java/core/Java8%20%E6%97%A5%E6%9C%9F/java.time%20%E6%AD%A3%E7%A1%AE%E4%BD%BF%E7%94%A8%E5%A7%BF%E5%8A%BF)，本文聚焦格式化 pattern、时区与 UTC 处理。
 
 ## 占位符速查
 

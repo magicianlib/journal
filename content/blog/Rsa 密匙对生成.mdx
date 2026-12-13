@@ -157,7 +157,7 @@ openssl pkcs8 -topk8 -in private_key.pem -outform DER -out private_key_pkcs8.der
 公钥不需要像私钥那样转换格式的主要原因有以下几点：
 
 <details open>
-<summary>**公钥格式标准化**</summary>
+<summary><strong>公钥格式标准化</strong></summary>
 
 公钥通常采用 X.509 标准。即以 “-----BEGIN PUBLIC KEY-----” 开头，“-----END PUBLIC KEY-----” 结尾的 PEM 格式。这已经成为公钥表示的事实标准。
 
@@ -165,13 +165,13 @@ openssl pkcs8 -topk8 -in private_key.pem -outform DER -out private_key_pkcs8.der
 </details>
 
 <details open>
-<summary>**公钥用途单一**</summary>
+<summary><strong>公钥用途单一</strong></summary>
 
 公钥主要用于加密数据和验证数字签名。它不像私钥那样需要用于解密或生成签名等多种操作。因此公钥的格式要求相对简单，无需像私钥那样有多种表示方式来适应不同的应用场景。
 </details>
 
 <details open>
-<summary>**不涉及敏感信息**</summary>
+<summary><strong>不涉及敏感信息</strong></summary>
 
 公钥是公开的，不涉及任何敏感信息。因此在使用时不需要像私钥那样需要特殊的安全处理。相比之下，私钥包含了敏感的密钥材料，需要采取更加谨慎的措施进行保护和管理。
 </details>

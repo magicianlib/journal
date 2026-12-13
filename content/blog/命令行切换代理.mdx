@@ -214,7 +214,7 @@ if [ -d ~/.profile.d ]; then
 fi
 ```
 
-具体的拆分思路与加载方式见 [配置文件正确使用姿势](/system/linux/Shell%20知识/配置文件正确使用姿势)。
+具体的拆分思路与加载方式见 [配置文件正确使用姿势](/docs/system/linux/Shell%20%E7%9F%A5%E8%AF%86/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E6%AD%A3%E7%A1%AE%E4%BD%BF%E7%94%A8%E5%A7%BF%E5%8A%BF)。
 
 PowerShell 侧，把 `Proxy.ps1` 放进 `$PROFILE` 同目录下的 `ProfileScripts/`，由主配置文件 dot-source 加载：
 
@@ -223,7 +223,7 @@ $ConfigDir = Join-Path (Split-Path -Parent $PROFILE) "ProfileScripts"
 Get-ChildItem -Path $ConfigDir -Filter *.ps1 | ForEach-Object { . $_.FullName }
 ```
 
-完整结构与 dot-source 的作用见 [PowerShell 配置文件最佳实践](/system/windows/PowerShell%20配置文件最佳实践)。
+完整结构与 dot-source 的作用见 [PowerShell 配置文件最佳实践](/docs/system/windows/PowerShell%20%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5)。
 
 ## 使用
 
@@ -241,4 +241,4 @@ ProxyEnable 10808       # 开启，指定端口
 ProxyDisable            # 关闭
 ```
 
-开启时会打印当前端口并自动验证；代理不通则立即回滚并给出失败状态码。代理变量的含义以及 `no_proxy` 等其它相关变量，见 [Linux 命令行设置代理](/system/linux/网络设置/Linux%20命令行设置代理)。
+开启时会打印当前端口并自动验证；代理不通则立即回滚并给出失败状态码。代理变量的含义以及 `no_proxy` 等其它相关变量，见 [Linux 命令行设置代理](/docs/system/linux/%E7%BD%91%E7%BB%9C%E8%AE%BE%E7%BD%AE/Linux%20%E5%91%BD%E4%BB%A4%E8%A1%8C%E8%AE%BE%E7%BD%AE%E4%BB%A3%E7%90%86)。

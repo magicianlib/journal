@@ -183,7 +183,7 @@ KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
 
 ### 关闭 topic 自动创建
 
-`KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'false'` 禁用 broker 自动建 topic，业务 topic 必须显式创建。Kafka Connect 的内部 topic（配置/位移/状态）由 Connect 通过管理接口显式创建，不受此开关影响；但 Debezium 的数据 topic 需要额外配置才能自动创建，详见 [PostgreSQL 连接器](/docs/kafka%5CPostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#数据-topic-不会自动创建)。
+`KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'false'` 禁用 broker 自动建 topic，业务 topic 必须显式创建。Kafka Connect 的内部 topic（配置/位移/状态）由 Connect 通过管理接口显式创建，不受此开关影响；但 Debezium 的数据 topic 需要额外配置才能自动创建，详见 [PostgreSQL 连接器](/docs/java/kafka/PostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#数据-topic-不会自动创建)。
 
 ### 健康检查
 
@@ -239,7 +239,7 @@ CONNECT_VALUE_CONVERTER_SCHEMAS_ENABLE: 'false'
 
 <Callout type="warning" title="变量必须带前缀">
 
-`SCHEMAS_ENABLE` 这两个变量**必须写成 `CONNECT_KEY_CONVERTER_SCHEMAS_ENABLE` / `CONNECT_VALUE_CONVERTER_SCHEMAS_ENABLE`**。写成不带前缀的 `VALUE_CONVERTER_SCHEMAS_ENABLE` 会被镜像忽略，配置仍是默认的 `true`，消息照样带 schema。消息格式、字段编码与进一步精简见 [PostgreSQL 连接器](/docs/kafka%5CPostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#消息格式与精简)。
+`SCHEMAS_ENABLE` 这两个变量**必须写成 `CONNECT_KEY_CONVERTER_SCHEMAS_ENABLE` / `CONNECT_VALUE_CONVERTER_SCHEMAS_ENABLE`**。写成不带前缀的 `VALUE_CONVERTER_SCHEMAS_ENABLE` 会被镜像忽略，配置仍是默认的 `true`，消息照样带 schema。消息格式、字段编码与进一步精简见 [PostgreSQL 连接器](/docs/java/kafka/PostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#消息格式与精简)。
 
 </Callout>
 
@@ -283,11 +283,11 @@ $ docker exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:
 $ ./kafka-topics.sh --bootstrap-server localhost:9092 --list
 ```
 
-Connect 就绪、连接器插件在列后，即可注册具体的 Source 连接器，参见 [PostgreSQL 连接器](/docs/kafka%5CPostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8)。
+Connect 就绪、连接器插件在列后，即可注册具体的 Source 连接器，参见 [PostgreSQL 连接器](/docs/java/kafka/PostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8)。
 
 ## 多节点扩展
 
-单节点仅用于开发。生产环境至少 3 个节点，副本因子设为 3，Controller 与 Broker 分离部署。多节点 Compose 的关键是每个节点 `KAFKA_NODE_ID` 唯一、`KAFKA_CONTROLLER_QUORUM_VOTERS` 列出全部 Controller、各节点 `KAFKA_ADVERTISED_LISTENERS` 的 `PLAINTEXT` 段用各自容器名。基于二进制的多节点部署可参考 [集群部署](/docs/kafka%5C%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2)。
+单节点仅用于开发。生产环境至少 3 个节点，副本因子设为 3，Controller 与 Broker 分离部署。多节点 Compose 的关键是每个节点 `KAFKA_NODE_ID` 唯一、`KAFKA_CONTROLLER_QUORUM_VOTERS` 列出全部 Controller、各节点 `KAFKA_ADVERTISED_LISTENERS` 的 `PLAINTEXT` 段用各自容器名。基于二进制的多节点部署可参考 [集群部署](/docs/java/kafka/%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2)。
 
 ## 参考来源
 

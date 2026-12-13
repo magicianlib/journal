@@ -11,7 +11,7 @@ git show <commit_id> [--name-only | --name-status | --stat]
 - `commit_id`：可以是哈希值，也可以是 `HEAD`（当前分支最新提交）
 
 <details>
-<summary>**默认行为：查看具体的文件改动内容 (Diff)**</summary>
+<summary><strong>默认行为：查看具体的文件改动内容 (Diff)</strong></summary>
 
 这是 Git 的默认行为，它会显示所有涉及文件的代码差异。
 
@@ -42,7 +42,7 @@ index adc3b57e..cf86922b 100644
 </details>
 
 <details>
-<summary>**--name-only 仅查看文件名列表**</summary>
+<summary><strong>--name-only 仅查看文件名列表</strong></summary>
 
 如果想知道哪些文件被修改了，不需要看具体的代码改动，可以使用该参数。
 
@@ -66,7 +66,7 @@ tokio/tests/rt_basic.rs
 </details>
 
 <details>
-<summary>**--name-status：查看文件名及状态（新增、修改、删除）**</summary>
+<summary><strong>--name-status：查看文件名及状态（新增、修改、删除）</strong></summary>
 
 如果想知道文件是被修改了 (M)、删除了 (D) 还是新增加的 (A)，可以使用该参数。
 
@@ -92,7 +92,7 @@ M       tokio/tests/rt_basic.rs
 </details>
 
 <details>
-<summary>**--stat：查看文件列表及修改统计**</summary>
+<summary><strong>--stat：查看文件列表及修改统计</strong></summary>
 
 如果想直观地看到每个文件修改了多少行代码，可以使用该参数。
 

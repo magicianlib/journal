@@ -47,9 +47,9 @@ public static ObjectMapper createObjectMapper(boolean format) {
 | `FAIL_ON_UNKNOWN_PROPERTIES` disable | JSON 多了目标类没有的字段时不报错，对接外部接口必备 |
 | `defaultPropertyInclusion(NON_NULL)` | 全局跳过 null 字段，等价 `setSerializationInclusion(NON_NULL)` |
 | `PROPAGATE_TRANSIENT_MARKER` | 让 `transient` 字段在序列化时被忽略 |
-| `defaultTimeZone` | 解决 `java.util.Date` 序列化默认用 UTC 导致的 8 小时偏差，见 [时区问题](/docs/core%5CJackson%20%E5%AE%9E%E6%88%98%5C%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95%5C%E6%97%B6%E5%8C%BA%E9%97%AE%E9%A2%98) |
+| `defaultTimeZone` | 解决 `java.util.Date` 序列化默认用 UTC 导致的 8 小时偏差，见 [时区问题](/docs/java/core/Jackson%20%E5%AE%9E%E6%88%98/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95/%E6%97%B6%E5%8C%BA%E9%97%AE%E9%A2%98) |
 | `defaultDateFormat` | `java.util.Date` 的格式串 |
-| `configureJsr310` | 注册 `JavaTimeModule` 处理 `java.time.*`，见 [java.time 日期格式问题](/docs/core%5CJackson%20%E5%AE%9E%E6%88%98%5C%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95%5Cjava.time%20%E6%97%A5%E6%9C%9F%E6%A0%BC%E5%BC%8F%E9%97%AE%E9%A2%98) |
+| `configureJsr310` | 注册 `JavaTimeModule` 处理 `java.time.*`，见 [java.time 日期格式问题](/docs/java/core/Jackson%20%E5%AE%9E%E6%88%98/%E5%9F%BA%E7%A1%80%E7%94%A8%E6%B3%95/java.time%20%E6%97%A5%E6%9C%9F%E6%A0%BC%E5%BC%8F%E9%97%AE%E9%A2%98) |
 
 其中 `configureJsr310` 把 `java.time.*` 各类型统一格式化：
 
@@ -89,4 +89,4 @@ public static ObjectMapper getObjectMapper(boolean format) {
 }
 ```
 
-完整的工具类封装（含序列化 / 反序列化 / 集合 / Map 一组 API）见 [JacksonUtils 工具类封装](/docs/core%5CJackson%20%E5%AE%9E%E6%88%98%5C%E9%AB%98%E7%BA%A7%E7%89%B9%E6%80%A7%5CJacksonUtils%20%E5%B7%A5%E5%85%B7%E7%B1%BB%E5%B0%81%E8%A3%85)。
+完整的工具类封装（含序列化 / 反序列化 / 集合 / Map 一组 API）见 [JacksonUtils 工具类封装](/docs/java/core/Jackson%20%E5%AE%9E%E6%88%98/%E9%AB%98%E7%BA%A7%E7%89%B9%E6%80%A7/JacksonUtils%20%E5%B7%A5%E5%85%B7%E7%B1%BB%E5%B0%81%E8%A3%85)。

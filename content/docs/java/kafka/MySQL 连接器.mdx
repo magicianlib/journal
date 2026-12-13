@@ -2,7 +2,7 @@
 title: MySQL 连接器
 ---
 
-在已部署的 Kafka Connect 上注册 Debezium MySQL 连接器，把 MySQL 的行级变更实时投递到 Kafka topic。整体流程与 [PostgreSQL 连接器](/docs/kafka%5CPostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8) 一致：准备账号、注册连接器、逐项讲清配置、最后做数据验证（建表、INSERT、UPDATE、DELETE）。本文只讲 MySQL 侧的差异点，两者的消息结构、消费端顺序保证等共性问题在那篇里已有完整说明，必要时会给出链接。
+在已部署的 Kafka Connect 上注册 Debezium MySQL 连接器，把 MySQL 的行级变更实时投递到 Kafka topic。整体流程与 [PostgreSQL 连接器](/docs/java/kafka/PostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8) 一致：准备账号、注册连接器、逐项讲清配置、最后做数据验证（建表、INSERT、UPDATE、DELETE）。本文只讲 MySQL 侧的差异点，两者的消息结构、消费端顺序保证等共性问题在那篇里已有完整说明，必要时会给出链接。
 
 <Callout type="idea" title="环境约定">
 
@@ -25,7 +25,7 @@ title: MySQL 连接器
   - 版本 8.0.43，root 密码 `admin`
   - 示例库名 inventory
 
-Kafka 与 Connect 的部署细节见 [Docker Compose 部署](/docs/kafka%5CDocker%20Compose%20%E9%83%A8%E7%BD%B2)。
+Kafka 与 Connect 的部署细节见 [Docker Compose 部署](/docs/java/kafka/Docker%20Compose%20%E9%83%A8%E7%BD%B2)。
 
 </Callout>
 
@@ -133,13 +133,13 @@ $ curl -s http://localhost:8083/connectors/mysql-connector/status
 
 <Callout type="info" title="关于 REST API">
 
-注册、查状态、PUT 改配置、删除、重启等端点与 PG 连接器完全相同（连接器名换成 `mysql-connector` 即可），完整列表见 [PostgreSQL 连接器的第三步](/docs/kafka%5CPostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#第三步注册连接器)。注意 PUT 的 body 是**不含 `name`/`config` 外壳的裸 config**，把注册 JSON 原样发过去会报 500 反序列化错误。
+注册、查状态、PUT 改配置、删除、重启等端点与 PG 连接器完全相同（连接器名换成 `mysql-connector` 即可），完整列表见 [PostgreSQL 连接器的第三步](/docs/java/kafka/PostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#第三步注册连接器)。注意 PUT 的 body 是**不含 `name`/`config` 外壳的裸 config**，把注册 JSON 原样发过去会报 500 反序列化错误。
 
 </Callout>
 
 ### 配置项详解
 
-只列与 PG 连接器不同或有 MySQL 特有语义的项，相同的项（`topic.prefix`、`database.hostname`、`decimal.handling.mode`、`topic.creation.*` 等）见 [PostgreSQL 连接器的配置项详解](/docs/kafka%5CPostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#配置项详解)。
+只列与 PG 连接器不同或有 MySQL 特有语义的项，相同的项（`topic.prefix`、`database.hostname`、`decimal.handling.mode`、`topic.creation.*` 等）见 [PostgreSQL 连接器的配置项详解](/docs/java/kafka/PostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#配置项详解)。
 
 <table class="config-table">
 <colgroup>
@@ -173,7 +173,7 @@ $ curl -s http://localhost:8083/connectors/mysql-connector/status
 连接器 RUNNING 后，做一轮完整的增删改变更。以下全部为实际执行过的命令与真实输出（消息里的时间戳、GTID、binlog 位点每次都会不同，看结构即可）。
 
 <details open>
-<summary>不一定非要 `docker exec`</summary>
+<summary>不一定非要 <code>docker exec</code></summary>
 
 本文的 Kafka 操作统一用 `docker exec kafka ...`（容器内走 `19092` 监听），数据库操作用 `mysql` 命令行，保证命令可以直接复制执行。实际操作时完全可以用更顺手的方式，效果等价：
 
@@ -299,7 +299,7 @@ INSERT 消息的要点：
 
 - **key** 是 `{"id":2}`，表主键。Kafka 按 key 哈希分区，同一行的所有变更落同一分区、保持顺序。
 - `before` 为 null（新增没有旧值），`after` 是完整的整行新值。
-- `amount` 是字符串 `"99.90"`，这是 `decimal.handling.mode=string` 的效果，三种模式对比见 [PostgreSQL 连接器](/docs/kafka%5CPostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#DECIMAL-字段编码)。
+- `amount` 是字符串 `"99.90"`，这是 `decimal.handling.mode=string` 的效果，三种模式对比见 [PostgreSQL 连接器](/docs/java/kafka/PostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#DECIMAL-字段编码)。
 - `source.gtid`、`source.file`/`source.pos` 定位该变更在 binlog 中的位置，`source.server_id` 是执行该写入的 MySQL 实例的 server-id。
 
 ### 4.4 修改数据：op=u 消息
@@ -364,7 +364,7 @@ DELETE 的要点：
 | 时间字段编码 | 默认微秒时间戳数字 | 默认 ISO-8601 字符串（`time.precision.mode=adaptive`） |
 | 消息 `source` 特有字段 | `lsn`、`txId`、`xmin` | `gtid`、`file`、`pos`、`row`、`thread`、`server_id` |
 
-消息结构（`before`/`after`/`op`/`source`/`ts_ms`）、墓碑消息、消费端顺序保证与下游同步、`message.key.columns` 自定义 key 等共性问题两边的语义一致，详见 [PostgreSQL 连接器](/docs/kafka%5CPostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#消息结构与字段速查) 与 [Debezium 消费与下游同步](/docs/kafka%5CDebezium%20%E6%B6%88%E8%B4%B9%E4%B8%8E%E4%B8%8B%E6%B8%B8%E5%90%8C%E6%AD%A5)，此处不再重复。
+消息结构（`before`/`after`/`op`/`source`/`ts_ms`）、墓碑消息、消费端顺序保证与下游同步、`message.key.columns` 自定义 key 等共性问题两边的语义一致，详见 [PostgreSQL 连接器](/docs/java/kafka/PostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#消息结构与字段速查) 与 [Debezium 消费与下游同步](/docs/java/kafka/Debezium%20%E6%B6%88%E8%B4%B9%E4%B8%8E%E4%B8%8B%E6%B8%B8%E5%90%8C%E6%AD%A5)，此处不再重复。
 
 ## 监听多个数据库
 
@@ -382,11 +382,11 @@ topic 自动按 `<prefix>.<库名>.<表>` 区分，消费时按库名选 topic�
 
 ## 数据 topic 不会自动创建
 
-与 PG 侧完全相同：broker 关闭自动建 topic 后，数据 topic 依赖连接器的 `topic.creation.default.replication.factor` / `topic.creation.default.partitions` 自建（单节点副本数必须填 `1`），否则连接器 RUNNING 但数据发不出去。现象与两种解决办法见 [PostgreSQL 连接器](/docs/kafka%5CPostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#数据-topic-不会自动创建)，MySQL 连接器配置方式一字不差。
+与 PG 侧完全相同：broker 关闭自动建 topic 后，数据 topic 依赖连接器的 `topic.creation.default.replication.factor` / `topic.creation.default.partitions` 自建（单节点副本数必须填 `1`），否则连接器 RUNNING 但数据发不出去。现象与两种解决办法见 [PostgreSQL 连接器](/docs/java/kafka/PostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#数据-topic-不会自动创建)，MySQL 连接器配置方式一字不差。
 
 ## 端口与网络
 
-Kafka 端口（宿主机 `9092`、容器内 `19092`）与源库地址写法（`database.hostname` 必须是 Connect 容器可解析的地址：同一 Compose 用容器名，跨网络用 `host.docker.internal` 或共享网络）与 PG 侧一致，详见 [端口与网络](/docs/kafka%5CPostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#端口与网络)。MySQL 端口 `3306` 已映射宿主机，DataGrip/Navicat 直连 `localhost:3306` 即可。
+Kafka 端口（宿主机 `9092`、容器内 `19092`）与源库地址写法（`database.hostname` 必须是 Connect 容器可解析的地址：同一 Compose 用容器名，跨网络用 `host.docker.internal` 或共享网络）与 PG 侧一致，详见 [端口与网络](/docs/java/kafka/PostgreSQL%20%E8%BF%9E%E6%8E%A5%E5%99%A8#端口与网络)。MySQL 端口 `3306` 已映射宿主机，DataGrip/Navicat 直连 `localhost:3306` 即可。
 
 ## 踩坑总结与最佳实践
 

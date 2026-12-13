@@ -886,7 +886,7 @@ public class SimpleInstantiationStrategy implements InstantiationStrategy {
 
 所以，在执行第二个 `@Bean` 的时候，执行到其内部调用了 `userService()` 方法，发现并不是正在调用的方法。就走了另一个逻辑：`resolveBeanReference()` 。
 
-这个方法解特别难以理解了。因为该方法涉及的是循环引用的问题，这里就不做深入讲解，关于循环引用的深入问题见：[Spring Bean 循环依赖源码解析](/docs/spring%5CSpring%20Bean%20%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96%E6%BA%90%E7%A0%81%E8%A7%A3%E6%9E%90) 。这里简单的说一下：
+这个方法解特别难以理解了。因为该方法涉及的是循环引用的问题，这里就不做深入讲解，关于循环引用的深入问题见：[Spring Bean 循环依赖源码解析](/docs/java/spring/Spring%20Bean%20%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96%E6%BA%90%E7%A0%81%E8%A7%A3%E6%9E%90) 。这里简单的说一下：
 
 ```java
 private Object resolveBeanReference(Method beanMethod, Object[] beanMethodArgs,
