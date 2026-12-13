@@ -14,7 +14,10 @@ title: 查看系统及套件激活状态和时效
 
 2、输入 `slmgr /xpr` 查看 Windows 激活状态：
 
-<img alt="windows_activation_status.png" src="https://@media/windows-media/activation_status/windows_activation_status.png" />
+<img
+    alt="windows_activation_status.png"
+    src="https://@media/windows-media/activation_status/windows_activation_status.png"
+/>
 
 ## 查看 Office 激活状态
 
@@ -36,7 +39,9 @@ cscript “C:\Program Files (x86)\Microsoft Office\Office16\ospp.vbs” /dstatus
 
 3、之后在 cmd 中输入如下命令并回车即可：
 
- `slmgr /xpr 加上对应的SKU ID`
+```powershell
+slmgr /xpr 加上对应的SKU ID
+```
 
 4、点回车后，稍等片刻就会出现一个弹窗（并显示激活时效信息）。
 
