@@ -1,8 +1,9 @@
 import { llms, loader } from 'fumadocs-core/source';
 import { firstPageOfFolder, firstPageUrl } from './sections';
 import { docsRoute } from './shared';
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineCollections, defineDocs } from 'fumadocs-mdx/macro';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+import { z } from 'zod';
 
 const docs = defineDocs({
   dir: 'content/docs',
@@ -14,10 +15,26 @@ const docs = defineDocs({
   },
 });
 
+/** 博客文章集合: 文件名即访问路径, 发布日期与标签来自 frontmatter */
+const blog = defineCollections({
+  type: 'doc',
+  dir: 'content/blog',
+  schema: pageSchema.extend({
+    date: z.string(),
+    tags: z.array(z.string()).optional(),
+  }),
+});
+
 // See https://fumadocs.dev/docs/headless/source-api for more info
 export const source = loader({
   baseUrl: docsRoute,
   source: docs.toFumadocsSource(),
+  plugins: [],
+});
+
+export const blogSource = loader({
+  baseUrl: '/blog',
+  source: blog.toFumadocsSource(),
   plugins: [],
 });
 

@@ -16,9 +16,16 @@ export function baseOptions(): BaseLayoutProps {
 export function homeOptions(): BaseLayoutProps {
   return {
     ...baseOptions(),
-    links: NAV_SECTIONS.map(toNavLink),
+    links: [...NAV_SECTIONS.map(toNavLink), blogNavLink],
   };
 }
+
+/** 博客入口: 独立于文档分区的文章列表 */
+const blogNavLink: LinkItemType = {
+  text: '博客',
+  url: '/blog',
+  active: 'nested-url',
+};
 
 /** 分区导航项: 有二级目录的分区渲染为下拉菜单, 点分区名进入分区内首篇文档 */
 function toNavLink(section: NavSection): LinkItemType {
