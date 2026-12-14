@@ -1,5 +1,6 @@
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
+import { remarkMdxMermaid } from 'fumadocs-core/mdx-plugins';
 import rehypeMediaBaseUrl from './src/plugins/rehype-media-base-url';
 import { defineConfig } from 'fumadocs-mdx/config';
 
@@ -17,7 +18,8 @@ export default defineConfig({
       external: false,
     },
     // 数学公式: 解析 $...$ / $$...$$ 语法
-    remarkPlugins: [remarkMath],
+    // 图表: mermaid 代码块交给图表组件渲染, 不再走代码高亮
+    remarkPlugins: [remarkMath, remarkMdxMermaid],
     // KaTeX 渲染必须放在语法高亮插件之前执行
     rehypePlugins: (v) => [
       rehypeKatex,

@@ -1,6 +1,7 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 import type { StaticImageData } from 'next/image';
+import { Mermaid } from '@/components/mermaid';
 
 /**
  * 文档图片直出原始地址。
@@ -29,6 +30,7 @@ export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
     img: DocsImage,
+    Mermaid,
     ...components,
   } satisfies MDXComponents;
 }
