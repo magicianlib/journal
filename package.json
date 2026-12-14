@@ -2,7 +2,6 @@
   "name": "website",
   "version": "0.0.76",
   "private": true,
-  "packageManager": "pnpm@11.4.0",
   "scripts": {
     "build": "next build && node scripts/decode-export-paths.mjs",
     "clear": "node scripts/clear.mjs",
