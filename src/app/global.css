@@ -72,6 +72,11 @@ html > body[data-scroll-locked] {
   background-color: var(--color-fd-accent);
 }
 
+/* MDX 会把 summary 内的多行文本解析成段落, 段落自带的上下外边距会把标题行撑得很高, 归零 */
+.prose summary p {
+  margin: 0;
+}
+
 /* 展开时标题行升级为卡片头: 淡底色 + 底部发丝线 + 向正文投一层软阴影, 与内容分层 */
 .prose details[open] > summary {
   background-color: var(--color-fd-accent);
