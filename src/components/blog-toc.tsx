@@ -1,7 +1,7 @@
 'use client';
 
 import { TextAlignStart } from 'lucide-react';
-import { TOCEmpty, TOCItem, TOCItems } from 'fumadocs-ui/components/toc/default';
+import { TOCItem, TOCItems } from 'fumadocs-ui/components/toc/default';
 import { TOCScrollArea, useTOCItems } from 'fumadocs-ui/components/toc';
 
 /**
@@ -22,7 +22,6 @@ export function BlogToc() {
       </h3>
       <TOCScrollArea className="flex-1">
         <TOCItems>
-          {items.length === 0 && <TOCEmpty />}
           {items.map((item) => (
             <TOCItem key={item.url} item={item} />
           ))}

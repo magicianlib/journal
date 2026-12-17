@@ -38,7 +38,8 @@ export default async function BlogPostPage(props: PageProps<'/blog/[slug]'>) {
             <MDX components={getMDXComponents()} />
           </DocsBody>
         </article>
-        <BlogToc />
+        {/* 文章没有可导航的标题时, 右侧目录没有内容可展示, 直接不渲染, 让正文居中占满 */}
+        {toc.length > 0 && <BlogToc />}
       </main>
     </TOCProvider>
   );
